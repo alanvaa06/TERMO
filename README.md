@@ -1,11 +1,32 @@
-# TERMO — Treasury Environment & Regime MOnitor
+<div align="center">
+
+# TERMO
+
+### Treasury Environment & Regime MOnitor
+
+**A weekly read on the US Treasury curve for an investment committee: which phase it is in, how confident the reading is, and which moves drive it.**
+
+[![Python](https://img.shields.io/badge/python-3.12%2B-3776ab?logo=python&logoColor=white)](pyproject.toml)
+[![Status](https://img.shields.io/badge/status-shadow%20mode-f59e0b)](#status)
+[![Data](https://img.shields.io/badge/data-FRED-1f6feb)](#how-it-works)
+[![XGBoost](https://img.shields.io/badge/XGBoost-3.4.1-189fdd)](pyproject.toml)
+[![SHAP](https://img.shields.io/badge/SHAP-0.52.0-ff0d57)](pyproject.toml)
+[![Plotly](https://img.shields.io/badge/Plotly-7.1.0-3f4f75?logo=plotly&logoColor=white)](pyproject.toml)
+[![Tests](https://img.shields.io/badge/tests-pytest-0a9edc?logo=pytest&logoColor=white)](tests/)
+
+[Status](#status) · [How it works](#how-it-works) · [Evidence](#what-the-evidence-says) · [At a glance](#at-a-glance) · [Weekly run](#weekly-run) · [Repository](#repository) · [Tech stack](#tech-stack)
+
+</div>
+
+---
+
+> [!IMPORTANT]
+> TERMO is a thermometer, not an autopilot. It describes the recent past of the curve; it
+> does not forecast yields and does not issue trade orders.
 
 Weekly context tool for an investment committee. It tells which **phase** the US Treasury
 curve is in, **how confident** the reading is and **which moves drive** it, and shows how
 past phases looked.
-
-TERMO is a thermometer, not an autopilot. It describes the recent past of the curve; it
-does not forecast yields and does not issue trade orders.
 
 ## Status
 
@@ -103,3 +124,17 @@ Plotly embedded; works offline; not versioned, rebuild it with `--solo-reporte`)
 | `trials/`, `reports/` | Append-only trial logs and registered reports |
 | `output/` | Weekly deliverables |
 | `tests/` | pytest suite (`python -m pytest`) |
+
+## Tech stack
+
+| Layer | Libraries |
+|---|---|
+| Data and numerics | numpy, pandas, scipy, PyYAML |
+| Phase engine | `jumpmodels` (statistical jump model) |
+| Surrogate and attribution | XGBoost, scikit-learn, SHAP |
+| Report | Plotly (embedded, works offline) |
+| Quality | pytest, hypothesis, ruff, mypy |
+
+## Author
+
+Alan Vazquez, CFA ([@alanvaa06](https://github.com/alanvaa06))
